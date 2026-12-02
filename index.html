@@ -4,21 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vu Hoang</title>
-<meta name="description" content="Publications and patents by Vu Hoang on speech, language and medical imaging.">
+<meta name="description" content="Vu Hoang: Senior Ecosystem DevRel Manager at NVIDIA, Hanoi. Book, publications, patents and open-source work on speech, language and medical imaging.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Vu Hoang">
+<meta property="og:description" content="Book, publications, patents and open-source work on speech, language and medical imaging.">
+<meta property="og:url" content="https://hoangtuanvu.github.io/">
+<meta property="og:image" content="https://hoangtuanvu.github.io/photo.jpg">
+<link rel="canonical" href="https://hoangtuanvu.github.io/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Vu Hoang","jobTitle":"Senior Ecosystem DevRel Manager","worksFor":{"@type":"Organization","name":"NVIDIA"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Hanoi University of Science and Technology"},"address":{"@type":"PostalAddress","addressLocality":"Hanoi","addressCountry":"VN"},"url":"https://hoangtuanvu.github.io/","image":"https://hoangtuanvu.github.io/photo.jpg",
+ "sameAs":["https://scholar.google.com/citations?user=t6zJVE8AAAAJ","https://github.com/hoangtuanvu","https://www.linkedin.com/in/hoang-vu-36107a67/"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f5f7f8; --ink:#0e1a24; --muted:#56646f; --line:#d9e0e4;
-  --accent:#0b7a87; --accent-soft:#dff0f2; --wave:#0b7a87;
+  --accent:#0b7a87; --accent-soft:#dff0f2; --wave:#0b7a87; --panel:#ecf1f3;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0d151c; --ink:#e8eef2; --muted:#9aa9b4; --line:#243038;
-    --accent:#4fc0cc; --accent-soft:#143037; --wave:#4fc0cc;
+    --accent:#4fc0cc; --accent-soft:#143037; --wave:#4fc0cc; --panel:#121d25;
   }
 }
 *{box-sizing:border-box}
@@ -30,21 +40,40 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .page{max-width:1080px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:300px 1fr;gap:72px}
 
 /* left column */
-aside{position:sticky;top:0;align-self:start;padding:72px 0 40px}
+aside{position:sticky;top:0;align-self:start;padding:72px 0 40px;max-height:100vh;overflow:auto}
+.photo{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;margin:0 0 20px;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--accent)}
 h1{font:700 2.5rem/1.05 var(--serif);letter-spacing:-.01em;margin:0 0 10px}
 .role{margin:0 0 6px;font-weight:500}
-.focus{margin:0 0 28px;color:var(--muted);font-size:.95rem;max-width:30ch}
-.wave{display:block;width:100%;height:64px;margin:0 0 28px}
-.links{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:6px}
+.focus{margin:0 0 24px;color:var(--muted);font-size:.95rem;max-width:30ch}
+.wave{display:block;width:100%;height:64px;margin:0 0 24px}
+.links{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
 .links a{font-weight:500}
-.counts{display:flex;gap:28px;margin:0;padding:18px 0 0;border-top:1px solid var(--line)}
+.counts{display:flex;gap:28px;margin:0 0 24px;padding:18px 0 0;border-top:1px solid var(--line)}
 .counts div{display:flex;flex-direction:column}
 .counts dt{order:2;color:var(--muted);font-size:.85rem}
 .counts dd{order:1;margin:0;font:600 1.75rem/1.1 var(--serif)}
+.toc{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:4px}
+.toc a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.toc a:hover,.toc a[aria-current="true"]{color:var(--ink)}
+.toc a[aria-current="true"]{font-weight:600}
 
 /* right column */
 main{padding:72px 0 96px;min-width:0}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px;padding:0;border:0}
+.part{scroll-margin-top:24px;margin:0 0 64px}
+.part > h2{font:600 1.6rem/1.2 var(--serif);margin:0 0 20px}
+.prose{max-width:62ch}
+.prose p{margin:0 0 14px}
+
+.book{display:grid;grid-template-columns:120px 1fr;gap:24px;background:var(--panel);border-radius:6px;padding:24px}
+.cover{aspect-ratio:3/4;border-radius:3px;background:var(--accent);color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:space-between;font:600 .85rem/1.2 var(--serif)}
+.cover small{font:500 .65rem/1.2 var(--sans);opacity:.85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cover{color:#06161a}}
+.book h3{font:600 1.25rem/1.3 var(--serif);margin:0 0 6px}
+.book p{margin:0 0 10px;font-size:.95rem}
+.chapters{margin:0 0 12px;padding-left:1.1rem;color:var(--muted);font-size:.9rem;columns:2;column-gap:28px}
+.chapters li{break-inside:avoid;margin:0 0 2px}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:0;border:0}
 .filters legend{position:absolute;left:-9999px}
 .chip{font:500 .875rem var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
 .chip:hover{border-color:var(--accent)}
@@ -52,29 +81,53 @@ main{padding:72px 0 96px;min-width:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#06161a}}
 
 section.group{display:grid;grid-template-columns:72px 1fr;gap:0 24px;padding:0 0 8px}
-.year{font:600 1.1rem/1.5 var(--serif);color:var(--muted);padding-top:2px}
-.entries{display:grid;gap:0}
+.year{font:600 1.1rem/1.5 var(--serif);color:var(--muted);padding-top:2px;margin:0}
 .entry{padding:0 0 28px}
 .entry[hidden]{display:none}
 .kind{display:inline-block;font-size:.8rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 8px;margin:0 0 6px}
-.title{font:600 1.25rem/1.35 var(--serif);margin:0 0 6px;max-width:60ch}
-.title .tl{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px}
-.title .tl:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.title{font:600 1.2rem/1.35 var(--serif);margin:0 0 6px;max-width:60ch}
 .authors{margin:0 0 4px;color:var(--muted);font-size:.93rem;max-width:68ch}
 .authors b{color:var(--ink);font-weight:600}
 .venue{margin:0;font-size:.93rem}
+.out{display:flex;gap:14px;margin:6px 0 0;padding:0;list-style:none;font-size:.88rem;font-weight:500}
 .group.empty{display:none}
 .group + .group{border-top:1px solid var(--line);padding-top:28px}
 
-footer{margin-top:24px;color:var(--muted);font-size:.85rem}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.proj{padding:16px 0;border-top:1px solid var(--line)}
+.proj h3{font:600 1.05rem/1.35 var(--serif);margin:0 0 4px}
+.proj p{margin:0 0 4px;font-size:.92rem;color:var(--muted)}
+.proj .meta{font-size:.82rem}
+
+.timeline{list-style:none;margin:0;padding:0}
+.timeline > li{display:grid;grid-template-columns:170px 1fr;gap:0 24px;padding:16px 0;border-top:1px solid var(--line)}
+.timeline > li:first-child{border-top:0;padding-top:0}
+.when{margin:0;color:var(--muted);font-size:.9rem;padding-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+p.where{margin:0}
+.timeline h3{font:600 1.15rem/1.35 var(--serif);margin:0 0 2px}
+.what{margin:0;font-weight:500}
+.where{color:var(--muted);font-size:.88rem;font-weight:400}
+.note{margin:4px 0 0;color:var(--muted);font-size:.93rem;max-width:62ch}
+.roles{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+.awards{margin:28px 0 0;padding-left:1.1rem;max-width:66ch}
+.awards li{margin:0 0 8px}
+.awards b{font-weight:600}
+footer{color:var(--muted);font-size:.85rem;max-width:62ch}
 
 @media (max-width:860px){
   .page{grid-template-columns:1fr;gap:0}
-  aside{position:static;padding:48px 0 24px}
+  aside{position:static;padding:48px 0 24px;max-height:none}
+  .toc{display:none}
   .wave{height:48px}
   main{padding:8px 0 64px}
   section.group{grid-template-columns:1fr;gap:4px}
-  .year{padding:0}
+  .projects{grid-template-columns:1fr}
+  .timeline > li{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:520px){
+  .book{grid-template-columns:1fr}
+  .cover{width:110px}
+  .chapters{columns:1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -82,109 +135,255 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
 <body>
 <div class="page">
   <aside>
+    <img class="photo" src="photo.jpg" width="112" height="112" alt="Portrait of Vu Hoang">
     <h1>Vu Hoang</h1>
-    <p class="role">Senior Developer Relations Manager</p>
-    <p class="focus">Speech, language and medical imaging research, and now helping teams build and deploy AI applications.</p>
+    <p class="role">Senior Ecosystem DevRel Manager, NVIDIA</p>
+    <p class="focus">Hanoi, Vietnam. Building AI products since 2017, in speech, language, documents and medical imaging.</p>
     <svg class="wave" id="wave" role="img" aria-label="Decorative spectrogram of a speech signal" preserveAspectRatio="none"></svg>
     <ul class="links">
-      <li><a href="https://scholar.google.com/citations?user=t6zJVE8AAAAJ&amp;hl=en">Google Scholar profile</a></li>
+      <li><a href="https://scholar.google.com/citations?user=t6zJVE8AAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://github.com/hoangtuanvu">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/hoang-vu-36107a67/">LinkedIn</a></li>
     </ul>
     <dl class="counts">
+      <div><dt>Book</dt><dd>1</dd></div>
       <div><dt>Papers</dt><dd>7</dd></div>
       <div><dt>Patents</dt><dd>2</dd></div>
     </dl>
+    <nav aria-label="Sections">
+      <ul class="toc">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#book">Book</a></li>
+        <li><a href="#publications">Publications and patents</a></li>
+        <li><a href="#projects">Open-source projects</a></li>
+        <li><a href="#education">Education and awards</a></li>
+      </ul>
+    </nav>
   </aside>
 
   <main>
-    <fieldset class="filters" id="filters">
-      <legend>Filter by topic</legend>
-      <button class="chip" type="button" data-topic="all" aria-pressed="true">All</button>
-      <button class="chip" type="button" data-topic="speech" aria-pressed="false">Speech</button>
-      <button class="chip" type="button" data-topic="language" aria-pressed="false">Language</button>
-      <button class="chip" type="button" data-topic="medical" aria-pressed="false">Medical</button>
-      <button class="chip" type="button" data-topic="vision" aria-pressed="false">Vision</button>
-      <button class="chip" type="button" data-topic="engineering" aria-pressed="false">Engineering</button>
-    </fieldset>
-
-    <section class="group" aria-labelledby="y2025">
-      <h2 class="year" id="y2025">2025</h2>
-      <div class="entries">
-        <article class="entry" data-topics="engineering">
-          <span class="kind">Book chapter</span>
-          <h3 class="title"><a class="tl" href="https://doi.org/10.1007/978-3-031-80943-9_61">AHMsys: An Automated HVAC Modeling System for BIM Project</a></h3>
-          <p class="authors">Long Hoang Dang, Duy-Hung Nguyen, Thai Quang Le, Thinh Truong Nguyen, Clark Mei, <b>Vu Hoang</b></p>
-          <p class="venue">Advances in Information and Communication Technology, Lecture Notes in Networks and Systems, Springer, pp. 575–582</p>
-        </article>
-        <article class="entry" data-topics="medical">
-          <span class="kind">Patent</span>
-          <h3 class="title">Radiology report editing method and system</h3>
-          <p class="authors">MH Nguyen, <b>V Hoang</b>, AT Nguyen, SQH Truong, HT Bui</p>
-          <p class="venue">US Patent 12,191,013</p>
-        </article>
+    <section class="part" id="about" aria-labelledby="h-about">
+      <h2 id="h-about">About</h2>
+      <div class="prose">
+        <p>I build AI applications and help other teams do the same. I studied applied mathematics and informatics at Hanoi University of Science and Technology, started as a software engineer on telecom charging systems, and have worked on AI since 2017: document understanding at Cinnamon AI, medical imaging, speech and language at VinBrain, where I led the AI team, and LLM assistants and agents for smart buildings at Akila.</p>
+        <p>My research covers Vietnamese speech synthesis, clinical language models, chest x-ray diagnosis, radiology report editing by voice and real-time behavior recognition, published at Interspeech, LREC, ISBI, IEEE FG and a NeurIPS workshop, with two US patents in medical AI.</p>
+        <p>Today I work on the developer ecosystem at NVIDIA in Vietnam, helping teams take applications from prototype to production.</p>
       </div>
     </section>
 
-    <section class="group" aria-labelledby="y2023">
-      <h2 class="year" id="y2023">2023</h2>
-      <div class="entries">
-        <article class="entry" data-topics="vision">
-          <span class="kind">Conference paper</span>
-          <h3 class="title">An efficient approach for real-time abnormal human behavior recognition on surveillance cameras</h3>
-          <p class="authors">HN Ngoc, NN Xuan, TH Bui, DH Hung, SQH Truong, <b>V Hoang</b></p>
-          <p class="venue">IEEE 17th International Conference on Automatic Face and Gesture Recognition</p>
-        </article>
-        <article class="entry" data-topics="medical">
-          <span class="kind">Patent application</span>
-          <h3 class="title">Method and system for training a machine learning model for medical image classification</h3>
-          <p class="authors">NH Nguyen, <b>V Hoang</b>, HT Bui, QH Truong</p>
-          <p class="venue">US Patent Application 17/965,093</p>
-        </article>
+    <section class="part" id="experience" aria-labelledby="h-exp">
+      <h2 id="h-exp">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">Sep 2026 – now</p>
+          <div><h3>NVIDIA</h3><p class="what">Senior Ecosystem DevRel Manager</p><p class="where">Vietnam</p></div>
+        </li>
+        <li>
+          <p class="when">Dec 2023 – Aug 2026</p>
+          <div><h3>Akila</h3><p class="what">Engineering Manager, AI</p>
+          <p class="note">Time series analysis and anomaly detection, a graph- and RAG-based LLM assistant, knowledge graphs for smart buildings, AI agents, NVIDIA VSS, Omniverse and OpenUSD.</p></div>
+        </li>
+        <li>
+          <p class="when">Aug 2022 – Aug 2026</p>
+          <div><h3>Actnature Technologies</h3><p class="what">Founder</p>
+          <p class="note">Apps that support my work and hobbies.</p></div>
+        </li>
+        <li>
+          <p class="when">Sep 2019 – Aug 2022</p>
+          <div><h3>VinBrain</h3>
+          <ul class="roles">
+            <li><span class="what">Head of AI</span> <span class="where">Jan 2021 – Aug 2022</span></li>
+            <li><span class="what">Model Optimization Team Lead</span> <span class="where">Jul 2020 – Jan 2021</span></li>
+            <li><span class="what">Senior Applied Scientist</span> <span class="where">Sep 2019 – Jun 2020</span></li>
+          </ul></div>
+        </li>
+        <li>
+          <p class="when">Nov 2017 – Sep 2019</p>
+          <div><h3>Cinnamon AI</h3><p class="what">AI Researcher</p>
+          <p class="note">Visually rich documents.</p></div>
+        </li>
+        <li>
+          <p class="when">Aug 2014 – Sep 2017</p>
+          <div><h3>Viettel Network Technologies Center</h3><p class="what">Software Engineer</p>
+          <p class="note">R&amp;D on an online charging system using big data technologies.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="part" id="book" aria-labelledby="h-book">
+      <h2 id="h-book">Book</h2>
+      <div class="book">
+        <div class="cover" aria-hidden="true">The Data Science Manual<small>Vu Hoang</small></div>
+        <div>
+          <h3>The Data Science Manual: A Comprehensive Guide to Tools and Techniques for Data Analysis, Modeling, and Deployment with Python</h3>
+          <p>A foundation in data science with Python 3.8+, from first principles to deployment, with example code, exercises with solutions and worked projects on real datasets.</p>
+          <ol class="chapters">
+            <li>Python, from basics to advanced</li>
+            <li>NumPy and Pandas</li>
+            <li>Data wrangling</li>
+            <li>Data exploration</li>
+            <li>Statistics fundamentals</li>
+            <li>Machine learning and predictive modeling</li>
+            <li>Model deployment</li>
+          </ol>
+          <a href="https://github.com/hoangtuanvu/The-Data-Science-Manual-A-Comprehensive-Guide-to-Tools-and-Techniques-for-Data-Analysis-Modeling-">Code, exercises and solutions on GitHub</a>
+        </div>
       </div>
     </section>
 
-    <section class="group" aria-labelledby="y2022">
-      <h2 class="year" id="y2022">2022</h2>
-      <div class="entries">
-        <article class="entry" data-topics="language medical">
-          <span class="kind">Conference paper</span>
-          <h3 class="title">ViHealthBERT: Pre-trained Language Models for Vietnamese in Health Text Mining</h3>
-          <p class="authors">Minh Phuc Nguyen, Vu Hoang Tran, <b>Vu Hoang</b>, Ta Duc Huy, Trung H. Bui, SQH Truong</p>
-          <p class="venue">Language Resources and Evaluation Conference (LREC) 2022, pp. 328–337</p>
-        </article>
-        <article class="entry" data-topics="medical vision">
-          <span class="kind">Conference paper</span>
-          <h3 class="title">An efficient approach for tuberculosis diagnosis on chest x-ray</h3>
-          <p class="authors">HN Ngoc, <b>V Hoang</b>, TH Bui, SQH Truong, TH Minh, DN Van, TNT Minh, et al.</p>
-          <p class="venue">IEEE 19th International Symposium on Biomedical Imaging (ISBI) 2022, pp. 1–5</p>
-        </article>
-        <article class="entry" data-topics="speech">
-          <span class="kind">Conference paper</span>
-          <h3 class="title">An Efficient and High Fidelity Vietnamese Streaming End-to-End Speech Synthesis</h3>
-          <p class="authors">Tho Tran, The Chuong Chu, <b>Vu Hoang</b>, Trung Bui, SQH Truong</p>
-          <p class="venue">Interspeech 2022, pp. 466–470</p>
-        </article>
+    <section class="part" id="publications" aria-labelledby="h-pubs">
+      <h2 id="h-pubs">Publications and patents</h2>
+      <fieldset class="filters" id="filters">
+        <legend>Filter by topic</legend>
+        <button class="chip" type="button" data-topic="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-topic="speech" aria-pressed="false">Speech</button>
+        <button class="chip" type="button" data-topic="language" aria-pressed="false">Language</button>
+        <button class="chip" type="button" data-topic="medical" aria-pressed="false">Medical</button>
+        <button class="chip" type="button" data-topic="vision" aria-pressed="false">Vision</button>
+        <button class="chip" type="button" data-topic="engineering" aria-pressed="false">Engineering</button>
+      </fieldset>
+
+      <section class="group" aria-labelledby="y2025">
+        <h3 class="year" id="y2025">2025</h3>
+        <div>
+          <article class="entry" data-topics="engineering">
+            <span class="kind">Book chapter</span>
+            <h4 class="title">AHMsys: An Automated HVAC Modeling System for BIM Project</h4>
+            <p class="authors">Long Hoang Dang, Duy-Hung Nguyen, Thai Quang Le, Thinh Truong Nguyen, Clark Mei, <b>Vu Hoang</b></p>
+            <p class="venue">Advances in Information and Communication Technology, Lecture Notes in Networks and Systems, Springer, pp. 575–582</p>
+            <ul class="out"><li><a href="https://doi.org/10.1007/978-3-031-80943-9_61">Paper</a></li></ul>
+          </article>
+          <article class="entry" data-topics="medical">
+            <span class="kind">Patent</span>
+            <h4 class="title">Radiology report editing method and system</h4>
+            <p class="authors">MH Nguyen, <b>V Hoang</b>, AT Nguyen, SQH Truong, HT Bui</p>
+            <p class="venue">US Patent 12,191,013</p>
+            <ul class="out"><li><a href="https://patents.google.com/patent/US12191013B2/en">Patent</a></li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="y2023">
+        <h3 class="year" id="y2023">2023</h3>
+        <div>
+          <article class="entry" data-topics="vision">
+            <span class="kind">Conference paper</span>
+            <h4 class="title">An efficient approach for real-time abnormal human behavior recognition on surveillance cameras</h4>
+            <p class="authors">HN Ngoc, NN Xuan, TH Bui, DH Hung, SQH Truong, <b>V Hoang</b></p>
+            <p class="venue">IEEE 17th International Conference on Automatic Face and Gesture Recognition (FG 2023)</p>
+            <ul class="out"><li><a href="https://doi.org/10.1109/FG57933.2023.10042648">Paper</a></li></ul>
+          </article>
+          <article class="entry" data-topics="medical">
+            <span class="kind">Patent application</span>
+            <h4 class="title">Method and system for training a machine learning model for medical image classification</h4>
+            <p class="authors">NH Nguyen, <b>V Hoang</b>, HT Bui, QH Truong</p>
+            <p class="venue">US Patent Application 17/965,093</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="y2022">
+        <h3 class="year" id="y2022">2022</h3>
+        <div>
+          <article class="entry" data-topics="language medical">
+            <span class="kind">Conference paper</span>
+            <h4 class="title">ViHealthBERT: Pre-trained Language Models for Vietnamese in Health Text Mining</h4>
+            <p class="authors">Minh Phuc Nguyen, Vu Hoang Tran, <b>Vu Hoang</b>, Ta Duc Huy, Trung H. Bui, SQH Truong</p>
+            <p class="venue">Language Resources and Evaluation Conference (LREC 2022), pp. 328–337</p>
+            <ul class="out"><li><a href="https://aclanthology.org/2022.lrec-1.35/">Paper</a></li></ul>
+          </article>
+          <article class="entry" data-topics="medical vision">
+            <span class="kind">Conference paper</span>
+            <h4 class="title">An efficient approach for tuberculosis diagnosis on chest x-ray</h4>
+            <p class="authors">HN Ngoc, <b>V Hoang</b>, TH Bui, SQH Truong, TH Minh, DN Van, TNT Minh, et al.</p>
+            <p class="venue">IEEE 19th International Symposium on Biomedical Imaging (ISBI 2022), pp. 1–5</p>
+            <ul class="out"><li><a href="https://doi.org/10.1109/ISBI52829.2022.9761426">Paper</a></li></ul>
+          </article>
+          <article class="entry" data-topics="speech">
+            <span class="kind">Conference paper</span>
+            <h4 class="title">An Efficient and High Fidelity Vietnamese Streaming End-to-End Speech Synthesis</h4>
+            <p class="authors">Tho Tran, The Chuong Chu, <b>Vu Hoang</b>, Trung Bui, SQH Truong</p>
+            <p class="venue">Interspeech 2022, pp. 466–470</p>
+            <ul class="out"><li><a href="https://doi.org/10.21437/Interspeech.2022-922">Paper</a></li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="y2021">
+        <h3 class="year" id="y2021">2021</h3>
+        <div>
+          <article class="entry" data-topics="speech medical">
+            <span class="kind">Conference paper</span>
+            <h4 class="title">Automatic Radiology Report Editing Through Voice</h4>
+            <p class="authors">MH Nguyen, <b>V Hoang</b>, TA Nguyen, TH Bui</p>
+            <p class="venue">Interspeech 2021, pp. 4862–4863</p>
+          </article>
+          <article class="entry" data-topics="language">
+            <span class="kind">Workshop paper</span>
+            <h4 class="title">CircleNLU: A Tool for building Data-Driven Natural Language Understanding System</h4>
+            <p class="authors"><b>V Hoang</b>, PH Nam, T Bui, TH Vu, PN Minh, SQH Truong</p>
+            <p class="venue">Data-Centric AI Workshop, NeurIPS 2021</p>
+            <ul class="out"><li><a href="https://github.com/hoangtuanvu/CircleNLU">Code</a></li></ul>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="part" id="projects" aria-labelledby="h-proj">
+      <h2 id="h-proj">Open-source projects</h2>
+      <div class="projects">
+        <div class="proj">
+          <h3><a href="https://github.com/hoangtuanvu/compaction-proof-kit">compaction-proof-kit</a></h3>
+          <p>Measure context-compaction strategies for LLM agents on your own harness: cost and accuracy, paired and pre-registered.</p>
+          <p class="meta">Python · 2026</p>
+        </div>
+        <div class="proj">
+          <h3><a href="https://github.com/hoangtuanvu/conformer_ocr">conformer_ocr</a></h3>
+          <p>Transformer and Conformer OCR toolkit for Vietnamese and English.</p>
+          <p class="meta">Python · 2021</p>
+        </div>
+        <div class="proj">
+          <h3><a href="https://github.com/hoangtuanvu/rad_chexpert">rad_chexpert</a></h3>
+          <p>Deep learning for diagnosing diseases from chest x-ray images.</p>
+          <p class="meta">Python · 2020</p>
+        </div>
+        <div class="proj">
+          <h3><a href="https://github.com/hoangtuanvu/vietnamese_asr_service">vietnamese_asr_service</a></h3>
+          <p>FastAPI service that transcribes Vietnamese speech and translates it into other languages.</p>
+          <p class="meta">Python · 2022</p>
+        </div>
+        <div class="proj">
+          <h3><a href="https://github.com/hoangtuanvu/Person_Re-Identification">Person_Re-Identification</a></h3>
+          <p>Re-identify people across multiple cameras.</p>
+          <p class="meta">Python · 2019</p>
+        </div>
+        <div class="proj">
+          <h3><a href="https://github.com/hoangtuanvu/OCR_Correction">OCR_Correction</a></h3>
+          <p>Correct OCR errors in languages written without spaces between words.</p>
+          <p class="meta">Python · 2019</p>
+        </div>
       </div>
     </section>
 
-    <section class="group" aria-labelledby="y2021">
-      <h2 class="year" id="y2021">2021</h2>
-      <div class="entries">
-        <article class="entry" data-topics="speech medical">
-          <span class="kind">Conference paper</span>
-          <h3 class="title">Automatic Radiology Report Editing Through Voice</h3>
-          <p class="authors">MH Nguyen, <b>V Hoang</b>, TA Nguyen, TH Bui</p>
-          <p class="venue">Interspeech 2021, pp. 4862–4863</p>
-        </article>
-        <article class="entry" data-topics="language">
-          <span class="kind">Workshop paper</span>
-          <h3 class="title">CircleNLU: A Tool for building Data-Driven Natural Language Understanding System</h3>
-          <p class="authors"><b>V Hoang</b>, PH Nam, T Bui, TH Vu, PN Minh, SQH Truong</p>
-          <p class="venue">Data-Centric AI Workshop, NeurIPS 2021</p>
-        </article>
-      </div>
+    <section class="part" id="education" aria-labelledby="h-edu">
+      <h2 id="h-edu">Education and awards</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">2009 – 2014</p>
+          <div><h3>Hanoi University of Science and Technology</h3><p class="what">Bachelor's degree, Applied Mathematics and Informatics</p></div>
+        </li>
+      </ol>
+      <ul class="awards">
+        <li><b>Gold winner, best new product or service of the year in telecommunications</b>, IT World Awards</li>
+        <li><b>CheXpert</b>, Stanford University's large chest x-ray dataset and competition</li>
+        <li><b>National Mathematics Olympiad for University Students</b>, 2013–2014</li>
+        <li><b>Scholarship of the National Program for the Development of Mathematics</b>, 2010–2020</li>
+        <li><b>Project management certifications</b>: Initiating and Planning Projects; Budgeting and Scheduling Projects; Managing Project Risks and Changes</li>
+      </ul>
     </section>
 
-    <footer>Copied from <a href="https://scholar.google.com/citations?user=t6zJVE8AAAAJ&amp;hl=en">Google Scholar</a> on 2026-12-02, plus one chapter added from its <a href="https://doi.org/10.1007/978-3-031-80943-9_61">Springer record</a>. Author names are written as listed there.</footer></footer>
+    <footer>Publications copied from <a href="https://scholar.google.com/citations?user=t6zJVE8AAAAJ&amp;hl=en">Google Scholar</a> on 2026-12-02, with links from Crossref, the ACL Anthology and Springer. Author names are written as listed there. Experience, education and awards from my LinkedIn profile.</footer>
   </main>
 </div>
 
@@ -197,7 +396,6 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
   var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
   for(var c=0;c<cols;c++){
     var t=c/cols;
-    // syllable-like envelope: bursts of energy separated by short, quiet gaps
     var env=0.25+0.75*Math.pow(Math.abs(Math.sin(t*Math.PI*7.5+0.4)),0.7);
     var f1=3+1.6*Math.sin(t*23),f2=7+1.8*Math.sin(t*17+1),f3=11+1.0*Math.sin(t*31);
     for(var r=0;r<rows;r++){
@@ -225,15 +423,26 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
       var topic=chip.getAttribute('data-topic');
       chips.forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false')});
       entries.forEach(function(e){
-        var on=topic==='all'||e.getAttribute('data-topics').split(' ').indexOf(topic)>-1;
-        e.hidden=!on;
+        e.hidden=!(topic==='all'||e.getAttribute('data-topics').split(' ').indexOf(topic)>-1);
       });
-      groups.forEach(function(g){
-        var any=g.querySelector('.entry:not([hidden])');
-        g.classList.toggle('empty',!any);
-      });
+      groups.forEach(function(g){g.classList.toggle('empty',!g.querySelector('.entry:not([hidden])'))});
     });
   });
+})();
+
+// Highlight the section in view
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var links={};[].forEach.call(document.querySelectorAll('.toc a'),function(a){links[a.getAttribute('href').slice(1)]=a});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        Object.keys(links).forEach(function(k){links[k].removeAttribute('aria-current')});
+        if(links[e.target.id])links[e.target.id].setAttribute('aria-current','true');
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  [].forEach.call(document.querySelectorAll('.part'),function(s){io.observe(s)});
 })();
 </script>
 </body>
