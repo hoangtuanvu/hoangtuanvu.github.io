@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vu Hoang</title>
+<meta name="description" content="Publications and patents by Vu Hoang on speech, language and medical imaging.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7f8; --ink:#0e1a24; --muted:#56646f; --line:#d9e0e4;
+  --accent:#0b7a87; --accent-soft:#dff0f2; --wave:#0b7a87;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d151c; --ink:#e8eef2; --muted:#9aa9b4; --line:#243038;
+    --accent:#4fc0cc; --accent-soft:#143037; --wave:#4fc0cc;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.page{max-width:1080px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:300px 1fr;gap:72px}
+
+/* left column */
+aside{position:sticky;top:0;align-self:start;padding:72px 0 40px}
+h1{font:700 2.5rem/1.05 var(--serif);letter-spacing:-.01em;margin:0 0 10px}
+.role{margin:0 0 6px;font-weight:500}
+.focus{margin:0 0 28px;color:var(--muted);font-size:.95rem;max-width:30ch}
+.wave{display:block;width:100%;height:64px;margin:0 0 28px}
+.links{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:6px}
+.links a{font-weight:500}
+.counts{display:flex;gap:28px;margin:0;padding:18px 0 0;border-top:1px solid var(--line)}
+.counts div{display:flex;flex-direction:column}
+.counts dt{order:2;color:var(--muted);font-size:.85rem}
+.counts dd{order:1;margin:0;font:600 1.75rem/1.1 var(--serif)}
+
+/* right column */
+main{padding:72px 0 96px;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px;padding:0;border:0}
+.filters legend{position:absolute;left:-9999px}
+.chip{font:500 .875rem var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#06161a}}
+
+section.group{display:grid;grid-template-columns:72px 1fr;gap:0 24px;padding:0 0 8px}
+.year{font:600 1.1rem/1.5 var(--serif);color:var(--muted);padding-top:2px}
+.entries{display:grid;gap:0}
+.entry{padding:0 0 28px}
+.entry[hidden]{display:none}
+.kind{display:inline-block;font-size:.8rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 8px;margin:0 0 6px}
+.title{font:600 1.25rem/1.35 var(--serif);margin:0 0 6px;max-width:60ch}
+.title .tl{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px}
+.title .tl:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.authors{margin:0 0 4px;color:var(--muted);font-size:.93rem;max-width:68ch}
+.authors b{color:var(--ink);font-weight:600}
+.venue{margin:0;font-size:.93rem}
+.group.empty{display:none}
+.group + .group{border-top:1px solid var(--line);padding-top:28px}
+
+footer{margin-top:24px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:860px){
+  .page{grid-template-columns:1fr;gap:0}
+  aside{position:static;padding:48px 0 24px}
+  .wave{height:48px}
+  main{padding:8px 0 64px}
+  section.group{grid-template-columns:1fr;gap:4px}
+  .year{padding:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <h1>Vu Hoang</h1>
+    <p class="role">Senior Developer Relations Manager</p>
+    <p class="focus">Speech, language and medical imaging research, and now helping teams build and deploy AI applications.</p>
+    <svg class="wave" id="wave" role="img" aria-label="Decorative spectrogram of a speech signal" preserveAspectRatio="none"></svg>
+    <ul class="links">
+      <li><a href="https://scholar.google.com/citations?user=t6zJVE8AAAAJ&amp;hl=en">Google Scholar profile</a></li>
+    </ul>
+    <dl class="counts">
+      <div><dt>Papers</dt><dd>7</dd></div>
+      <div><dt>Patents</dt><dd>2</dd></div>
+    </dl>
+  </aside>
+
+  <main>
+    <fieldset class="filters" id="filters">
+      <legend>Filter by topic</legend>
+      <button class="chip" type="button" data-topic="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-topic="speech" aria-pressed="false">Speech</button>
+      <button class="chip" type="button" data-topic="language" aria-pressed="false">Language</button>
+      <button class="chip" type="button" data-topic="medical" aria-pressed="false">Medical</button>
+      <button class="chip" type="button" data-topic="vision" aria-pressed="false">Vision</button>
+      <button class="chip" type="button" data-topic="engineering" aria-pressed="false">Engineering</button>
+    </fieldset>
+
+    <section class="group" aria-labelledby="y2025">
+      <h2 class="year" id="y2025">2025</h2>
+      <div class="entries">
+        <article class="entry" data-topics="engineering">
+          <span class="kind">Book chapter</span>
+          <h3 class="title"><a class="tl" href="https://doi.org/10.1007/978-3-031-80943-9_61">AHMsys: An Automated HVAC Modeling System for BIM Project</a></h3>
+          <p class="authors">Long Hoang Dang, Duy-Hung Nguyen, Thai Quang Le, Thinh Truong Nguyen, Clark Mei, <b>Vu Hoang</b></p>
+          <p class="venue">Advances in Information and Communication Technology, Lecture Notes in Networks and Systems, Springer, pp. 575–582</p>
+        </article>
+        <article class="entry" data-topics="medical">
+          <span class="kind">Patent</span>
+          <h3 class="title">Radiology report editing method and system</h3>
+          <p class="authors">MH Nguyen, <b>V Hoang</b>, AT Nguyen, SQH Truong, HT Bui</p>
+          <p class="venue">US Patent 12,191,013</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="y2023">
+      <h2 class="year" id="y2023">2023</h2>
+      <div class="entries">
+        <article class="entry" data-topics="vision">
+          <span class="kind">Conference paper</span>
+          <h3 class="title">An efficient approach for real-time abnormal human behavior recognition on surveillance cameras</h3>
+          <p class="authors">HN Ngoc, NN Xuan, TH Bui, DH Hung, SQH Truong, <b>V Hoang</b></p>
+          <p class="venue">IEEE 17th International Conference on Automatic Face and Gesture Recognition</p>
+        </article>
+        <article class="entry" data-topics="medical">
+          <span class="kind">Patent application</span>
+          <h3 class="title">Method and system for training a machine learning model for medical image classification</h3>
+          <p class="authors">NH Nguyen, <b>V Hoang</b>, HT Bui, QH Truong</p>
+          <p class="venue">US Patent Application 17/965,093</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="y2022">
+      <h2 class="year" id="y2022">2022</h2>
+      <div class="entries">
+        <article class="entry" data-topics="language medical">
+          <span class="kind">Conference paper</span>
+          <h3 class="title">ViHealthBERT: Pre-trained Language Models for Vietnamese in Health Text Mining</h3>
+          <p class="authors">Minh Phuc Nguyen, Vu Hoang Tran, <b>Vu Hoang</b>, Ta Duc Huy, Trung H. Bui, SQH Truong</p>
+          <p class="venue">Language Resources and Evaluation Conference (LREC) 2022, pp. 328–337</p>
+        </article>
+        <article class="entry" data-topics="medical vision">
+          <span class="kind">Conference paper</span>
+          <h3 class="title">An efficient approach for tuberculosis diagnosis on chest x-ray</h3>
+          <p class="authors">HN Ngoc, <b>V Hoang</b>, TH Bui, SQH Truong, TH Minh, DN Van, TNT Minh, et al.</p>
+          <p class="venue">IEEE 19th International Symposium on Biomedical Imaging (ISBI) 2022, pp. 1–5</p>
+        </article>
+        <article class="entry" data-topics="speech">
+          <span class="kind">Conference paper</span>
+          <h3 class="title">An Efficient and High Fidelity Vietnamese Streaming End-to-End Speech Synthesis</h3>
+          <p class="authors">Tho Tran, The Chuong Chu, <b>Vu Hoang</b>, Trung Bui, SQH Truong</p>
+          <p class="venue">Interspeech 2022, pp. 466–470</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="y2021">
+      <h2 class="year" id="y2021">2021</h2>
+      <div class="entries">
+        <article class="entry" data-topics="speech medical">
+          <span class="kind">Conference paper</span>
+          <h3 class="title">Automatic Radiology Report Editing Through Voice</h3>
+          <p class="authors">MH Nguyen, <b>V Hoang</b>, TA Nguyen, TH Bui</p>
+          <p class="venue">Interspeech 2021, pp. 4862–4863</p>
+        </article>
+        <article class="entry" data-topics="language">
+          <span class="kind">Workshop paper</span>
+          <h3 class="title">CircleNLU: A Tool for building Data-Driven Natural Language Understanding System</h3>
+          <p class="authors"><b>V Hoang</b>, PH Nam, T Bui, TH Vu, PN Minh, SQH Truong</p>
+          <p class="venue">Data-Centric AI Workshop, NeurIPS 2021</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>Copied from <a href="https://scholar.google.com/citations?user=t6zJVE8AAAAJ&amp;hl=en">Google Scholar</a> on 2026-12-02, plus one chapter added from its <a href="https://doi.org/10.1007/978-3-031-80943-9_61">Springer record</a>. Author names are written as listed there.</footer></footer>
+  </main>
+</div>
+
+<script>
+// Spectrogram strip: deterministic pseudo-speech, formant bands that drift over time.
+(function(){
+  var svg=document.getElementById('wave'),NS='http://www.w3.org/2000/svg';
+  var cols=96,rows=14,w=cols*6,h=rows*6;
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var c=0;c<cols;c++){
+    var t=c/cols;
+    // syllable-like envelope: bursts of energy separated by short, quiet gaps
+    var env=0.25+0.75*Math.pow(Math.abs(Math.sin(t*Math.PI*7.5+0.4)),0.7);
+    var f1=3+1.6*Math.sin(t*23),f2=7+1.8*Math.sin(t*17+1),f3=11+1.0*Math.sin(t*31);
+    for(var r=0;r<rows;r++){
+      var v=0;
+      [f1,f2,f3].forEach(function(f,i){var d=r-f;v+=Math.exp(-d*d/(i?2.2:3.2))*(i?0.75:1)});
+      v=Math.min(1,v*env+rnd()*0.1*env);
+      if(v<0.1)continue;
+      var rect=document.createElementNS(NS,'rect');
+      rect.setAttribute('x',c*6);rect.setAttribute('y',(rows-1-r)*6);
+      rect.setAttribute('width',5);rect.setAttribute('height',5);
+      rect.setAttribute('rx',1);rect.setAttribute('fill','var(--wave)');
+      rect.setAttribute('opacity',v.toFixed(2));
+      svg.appendChild(rect);
+    }
+  }
+})();
+
+// Topic filter
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var entries=[].slice.call(document.querySelectorAll('.entry'));
+  var groups=[].slice.call(document.querySelectorAll('.group'));
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var topic=chip.getAttribute('data-topic');
+      chips.forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false')});
+      entries.forEach(function(e){
+        var on=topic==='all'||e.getAttribute('data-topics').split(' ').indexOf(topic)>-1;
+        e.hidden=!on;
+      });
+      groups.forEach(function(g){
+        var any=g.querySelector('.entry:not([hidden])');
+        g.classList.toggle('empty',!any);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
